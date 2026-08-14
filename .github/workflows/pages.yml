@@ -24,7 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # enablement:true turns Pages on via the API if it is not configured yet,
+      # so the first push works without visiting Settings first. Without it,
+      # this step hard-fails on a repo where Pages has never been enabled.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       # Only web/ is published. The Node server, package.json and README stay
       # in the repo but are not part of the static site — Pages cannot run
