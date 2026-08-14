@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="thookMarkTitle">
+  <title id="thookMarkTitle">THOOK — a spit droplet inside a prohibition roundel</title>
+
+  <!-- Design note: this is deliberately just three shapes — ring, droplet, slash.
+       An earlier version put a sapling inside the droplet; it was invisible below
+       about 96px and made the silhouette read as a flame. The prohibition roundel
+       is the most instantly-legible "don't" symbol there is, so the mark leans on
+       it entirely and lets the tiranga ring carry the Indian identity. -->
+
+  <defs>
+    <linearGradient id="tk-tiranga" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#FF8A2B"/>
+      <stop offset="38%"  stop-color="#FF6B1A"/>
+      <stop offset="62%"  stop-color="#12A45E"/>
+      <stop offset="100%" stop-color="#0B7A42"/>
+    </linearGradient>
+
+    <linearGradient id="tk-slash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#C41F32"/>
+      <stop offset="100%" stop-color="#8E1524"/>
+    </linearGradient>
+
+    <pattern id="tk-halftone" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <circle cx="2" cy="2" r="1" fill="#A61B2B" opacity="0.13"/>
+    </pattern>
+  </defs>
+
+  <!-- Ring: ink keyline under a tiranga stroke -->
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#0E0D0B" stroke-width="19"/>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="url(#tk-tiranga)" stroke-width="12"/>
+
+  <!-- Droplet -->
+  <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z" fill="#FFF8EC"/>
+  <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z" fill="url(#tk-halftone)"/>
+  <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z"
+        fill="none" stroke="#0E0D0B" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Prohibition slash, ISO orientation: upper-left to lower-right -->
+  <g transform="rotate(45 60 60)">
+    <rect x="13" y="51" width="94" height="18" rx="2.5" fill="#0E0D0B"/>
+    <rect x="16" y="53.5" width="88" height="13" rx="2" fill="url(#tk-slash)"/>
+  </g>
+</svg>

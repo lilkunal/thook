@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" role="img" aria-label="THOOK — Teri MKC. Thook Elimination Revolution of India, Mission Keep it Clean.">
+  <!-- Standalone press-kit lockup. The site itself composes the mark + live webfont text
+       in HTML; this file exists so the logo can be handed to someone as one asset. -->
+  <defs>
+    <linearGradient id="lk-tiranga" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#FF8A2B"/>
+      <stop offset="38%"  stop-color="#FF6B1A"/>
+      <stop offset="62%"  stop-color="#12A45E"/>
+      <stop offset="100%" stop-color="#0B7A42"/>
+    </linearGradient>
+    <linearGradient id="lk-slash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C41F32"/>
+      <stop offset="100%" stop-color="#8E1524"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(16 26) scale(1.24)">
+    <circle cx="60" cy="60" r="45" fill="none" stroke="#0E0D0B" stroke-width="19"/>
+    <circle cx="60" cy="60" r="45" fill="none" stroke="url(#lk-tiranga)" stroke-width="12"/>
+    <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z" fill="#FFF8EC"/>
+    <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z"
+          fill="none" stroke="#0E0D0B" stroke-width="4.5" stroke-linejoin="round"/>
+    <g transform="rotate(45 60 60)">
+      <rect x="13" y="51" width="94" height="18" rx="2.5" fill="#0E0D0B"/>
+      <rect x="16" y="53.5" width="88" height="13" rx="2" fill="url(#lk-slash)"/>
+    </g>
+  </g>
+
+  <g font-family="Anton, Oswald, Impact, 'Arial Black', sans-serif" fill="#0E0D0B">
+    <text x="188" y="102" font-size="86" letter-spacing="2">TH</text>
+    <!-- The two asterisks are droplets. The censor bar IS the logo. -->
+    <g>
+      <path d="M356 46 C356 46 370 64 370 73 A14 14 0 1 1 342 73 C342 64 356 46 356 46 Z" fill="#A61B2B"/>
+      <path d="M398 46 C398 46 412 64 412 73 A14 14 0 1 1 384 73 C384 64 398 46 398 46 Z" fill="#A61B2B"/>
+    </g>
+    <text x="424" y="102" font-size="86" letter-spacing="2">K</text>
+  </g>
+
+  <rect x="188" y="118" width="300" height="30" fill="#0E0D0B"/>
+  <text x="200" y="140" font-family="Anton, Oswald, Impact, 'Arial Black', sans-serif"
+        font-size="21" fill="#FFC53D" letter-spacing="5.5">TERI MKC</text>
+
+  <text x="188" y="172" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15.5"
+        font-weight="700" fill="#5B534A" letter-spacing="0.3">
+    Thook Elimination Revolution of India · Mission: Keep it Clean
+  </text>
+
+  <g fill="#A61B2B" opacity="0.28">
+    <circle cx="646" cy="52" r="9"/>
+    <circle cx="672" cy="36" r="5"/>
+    <circle cx="662" cy="72" r="4"/>
+    <circle cx="690" cy="60" r="3"/>
+  </g>
+</svg>

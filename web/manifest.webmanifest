@@ -1,0 +1,22 @@
+{
+  "name": "TH**K — TERI MKC",
+  "short_name": "THOOK",
+  "description": "Report public spitting in India. Thook Elimination Revolution of India — Mission: Keep it Clean.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0D0B",
+  "theme_color": "#0E0D0B",
+  "lang": "en-IN",
+  "categories": ["health", "social", "lifestyle"],
+  "icons": [
+    { "src": "assets/icon-512.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-512.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Report a Thook", "url": "report.html" },
+    { "name": "Wall of Stains", "url": "wall.html" },
+    { "name": "Thook Gyaan",    "url": "gyaan.html" }
+  ]
+}

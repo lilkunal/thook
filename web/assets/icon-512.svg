@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="THOOK app icon">
+  <defs>
+    <linearGradient id="ic-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1815"/>
+      <stop offset="100%" stop-color="#0E0D0B"/>
+    </linearGradient>
+    <linearGradient id="ic-tiranga" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#FF8A2B"/>
+      <stop offset="38%"  stop-color="#FF6B1A"/>
+      <stop offset="62%"  stop-color="#12A45E"/>
+      <stop offset="100%" stop-color="#0B7A42"/>
+    </linearGradient>
+    <linearGradient id="ic-slash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E2455A"/>
+      <stop offset="100%" stop-color="#A61B2B"/>
+    </linearGradient>
+    <pattern id="ic-dots" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <circle cx="6" cy="6" r="3.4" fill="#FF6B1A" opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- Full bleed so the icon survives maskable safe-zone cropping -->
+  <rect width="512" height="512" fill="url(#ic-bg)"/>
+  <rect width="512" height="512" fill="url(#ic-dots)"/>
+
+  <!-- Mark scaled into the 80% maskable safe zone -->
+  <g transform="translate(256 256) scale(3.2) translate(-60 -60)">
+    <circle cx="60" cy="60" r="45" fill="none" stroke="#0E0D0B" stroke-width="19"/>
+    <circle cx="60" cy="60" r="45" fill="none" stroke="url(#ic-tiranga)" stroke-width="12"/>
+    <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z" fill="#FFF8EC"/>
+    <path d="M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z"
+          fill="none" stroke="#0E0D0B" stroke-width="4.5" stroke-linejoin="round"/>
+    <g transform="rotate(45 60 60)">
+      <rect x="13" y="51" width="94" height="18" rx="2.5" fill="#0E0D0B"/>
+      <rect x="16" y="53.5" width="88" height="13" rx="2" fill="url(#ic-slash)"/>
+    </g>
+  </g>
+</svg>

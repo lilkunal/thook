@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take the Pledge · TH**K — TERI MKC</title>
+<meta name="description" content="Six lines. Sign them, download your badge, and be insufferable about it until your friends fix themselves too.">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/thook.css">
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-tk-nav></header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:2rem">
+    <div class="wrap" style="max-width:780px">
+      <div class="center" style="margin-bottom:2.4rem">
+        <p class="eyebrow">The Thook Pledge</p>
+        <h1>Six lines.<br>Then go be annoying about it.</h1>
+        <p style="max-width:52ch;margin-inline:auto;color:#E8DCC8;font-size:1.08rem">
+          You will not fix a billion people. You will fix one. Then you will make it
+          socially expensive for everyone standing near you.
+        </p>
+      </div>
+
+      <ol class="pledge-list">
+        <li><span class="num">1</span><span>I will not spit in any public place. Not on a road, not on a wall, not out of a window, not on a platform, not in a stairwell, and not into a corner I have decided does not count.</span></li>
+        <li><span class="num">2</span><span>If I have to, I will use a tissue, a pouch, a bin or a washbasin. Carrying a tissue is not difficult. I carry a phone charger everywhere.</span></li>
+        <li><span class="num">3</span><span>I will not pretend this is somebody else's habit. I will notice when people I know do it, and I will say something — lightly, once, without a lecture.</span></li>
+        <li><span class="num">4</span><span>I will never confront a stranger over it. Not worth my evening, not worth my safety, not worth theirs.</span></li>
+        <li><span class="num">5</span><span>I will not treat this as a poor people's problem, because it isn't one. The habit crosses every income, job, religion and state in this country.</span></li>
+        <li><span class="num">6</span><span>I will say thank you to the person cleaning it up. Out loud. At least once.</span></li>
+      </ol>
+
+      <div class="card" style="margin-top:2.5rem;background:var(--ink-2);color:var(--paper);border-color:var(--green)">
+        <div class="field" style="margin-bottom:1rem">
+          <label for="pname">Sign it</label>
+          <p class="field__hint">First name or a nickname. Stays on your device — there is no server collecting these.</p>
+          <input type="text" id="pname" maxlength="26" placeholder="e.g. Kunal, or Anonymous Citizen">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--green btn--lg" type="button" id="sign">✍️ I pledge</button>
+          <button class="btn" type="button" id="dl" disabled>⬇ Download my badge</button>
+        </div>
+        <p id="signed-note" class="field__hint" style="margin-top:1rem;margin-bottom:0"></p>
+      </div>
+
+      <div id="badge-wrap" hidden style="margin-top:2rem">
+        <h2 style="text-align:center">Your badge</h2>
+        <canvas class="badge-canvas" id="badge" width="1080" height="1080"
+                aria-label="Your personal THOOK pledge badge"></canvas>
+        <p class="center" style="font-size:.85rem;color:var(--muted);margin-top:1rem">
+          Put it on your status. Somebody will ask what it means. That is the whole plan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div data-tk-marquee></div>
+
+  <section class="section on-paper">
+    <div class="wrap" style="max-width:780px">
+      <h2>Want to do more than a pledge?</h2>
+      <div class="grid grid--2" style="margin-top:1.5rem">
+        <div class="card" style="background:var(--paper-2)">
+          <h3>Print the posters</h3>
+          <p>Every quote on <a href="gyaan.html">Thook Gyaan</a> downloads as a poster. Print a few and put them exactly where the stains already are. That placement does most of the work.</p>
+        </div>
+        <div class="card" style="background:var(--paper-2)">
+          <h3>Log the hotspots</h3>
+          <p>Forty <a href="report.html">reports</a> from one station is data. Data is what a municipal commissioner cannot politely ignore.</p>
+        </div>
+        <div class="card" style="background:var(--paper-2)">
+          <h3>Ask for bins and spittoons</h3>
+          <p>Half of this is infrastructure. A pouch or a bin at a paan shop removes the excuse entirely — see <a href="why.html">what has actually worked</a>.</p>
+        </div>
+        <div class="card" style="background:var(--paper-2)">
+          <h3>Help someone quit</h3>
+          <p>The stains are the symptom. Gutkha and paan masala are the cause, and they cause far worse than stains. India's national tobacco quitline is <strong>1800-11-2356</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="install-bar" data-tk-install></div>
+<footer data-tk-footer></footer>
+
+<script>
+/* Parses before the deferred app.js, so TK may not exist yet — handle both. */
+(window.TK && TK.onReady)
+  ? TK.onReady(initPledge)
+  : document.addEventListener('tk:ready', initPledge, { once: true });
+
+function initPledge() {
+  var nameIn = document.getElementById('pname');
+  var signBtn = document.getElementById('sign');
+  var dlBtn = document.getElementById('dl');
+  var note = document.getElementById('signed-note');
+  var wrap = document.getElementById('badge-wrap');
+  var canvas = document.getElementById('badge');
+
+  var existing = TK.pledgeCount();
+  if (existing) {
+    nameIn.value = existing.name === 'Anonymous' ? '' : existing.name;
+    note.textContent = 'You signed this on ' +
+      new Date(existing.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) +
+      '. Sign again to refresh your badge.';
+    draw(existing.name);
+    wrap.hidden = false;
+    dlBtn.disabled = false;
+  }
+
+  signBtn.addEventListener('click', function () {
+    var name = (nameIn.value || '').trim() || 'Anonymous';
+    var rec = TK.savePledge(name);
+    note.textContent = 'Signed. Badge ready below.';
+    draw(rec.name);
+    wrap.hidden = false;
+    dlBtn.disabled = false;
+    TK.toast('Pledge signed. Now go be insufferable about it.');
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  dlBtn.addEventListener('click', function () {
+    canvas.toBlob(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'thook-pledge-badge.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      TK.toast('Badge downloaded.');
+    }, 'image/png');
+  });
+
+  /* ---- Badge renderer: 1080x1080 square ---- */
+  function draw(name) {
+    var g = canvas.getContext('2d');
+    var W = 1080, H = 1080;
+    var INK = '#0E0D0B', PAPER = '#FFF8EC', SAFFRON = '#FF6B1A',
+        GREEN = '#0E9F5A', PAAN = '#A61B2B', GOLD = '#FFC53D';
+
+    g.fillStyle = INK; g.fillRect(0, 0, W, H);
+
+    g.fillStyle = 'rgba(255,107,26,.11)';
+    for (var y = 20; y < H; y += 30)
+      for (var x = 20; x < W; x += 30) { g.beginPath(); g.arc(x, y, 2.4, 0, Math.PI * 2); g.fill(); }
+
+    var third = W / 3;
+    g.fillStyle = SAFFRON; g.fillRect(0, 0, third, 16);
+    g.fillStyle = PAPER;   g.fillRect(third, 0, third, 16);
+    g.fillStyle = GREEN;   g.fillRect(third * 2, 0, third, 16);
+
+    g.fillStyle = PAAN; g.globalAlpha = .2;
+    [[930, 880, 70], [1010, 810, 28], [90, 200, 54], [40, 140, 22]].forEach(function (s) {
+      g.beginPath(); g.arc(s[0], s[1], s[2], 0, Math.PI * 2); g.fill();
+    });
+    g.globalAlpha = 1;
+
+    /* Mark: same three shapes as assets/logo-mark.svg — ring, droplet, slash */
+    g.save();
+    g.translate(W / 2, 300); g.scale(2.4, 2.4); g.translate(-60, -60);
+
+    var ring = g.createLinearGradient(0, 15, 0, 105);
+    ring.addColorStop(0, '#FF8A2B'); ring.addColorStop(.38, SAFFRON);
+    ring.addColorStop(.62, '#12A45E'); ring.addColorStop(1, '#0B7A42');
+
+    g.beginPath(); g.arc(60, 60, 45, 0, Math.PI * 2);
+    g.strokeStyle = INK;  g.lineWidth = 19; g.stroke();
+    g.strokeStyle = ring; g.lineWidth = 12; g.stroke();
+
+    var drop = new Path2D('M60 28 C60 28 81 51 81 64 A21 21 0 1 1 39 64 C39 51 60 28 60 28 Z');
+    g.fillStyle = PAPER; g.fill(drop);
+    g.strokeStyle = INK; g.lineWidth = 4.5; g.lineJoin = 'round'; g.stroke(drop);
+
+    g.translate(60, 60); g.rotate(Math.PI / 4); g.translate(-60, -60);
+    g.fillStyle = INK;  g.fillRect(13, 51, 94, 18);
+    g.fillStyle = PAAN; g.fillRect(16, 53.5, 88, 13);
+    g.restore();
+
+    g.textAlign = 'center';
+
+    g.fillStyle = GOLD;
+    g.font = '400 40px Anton, Impact, "Arial Black", sans-serif';
+    g.fillText('I TOOK THE THOOK PLEDGE', W / 2, 560);
+
+    /* Name, auto-shrunk to fit */
+    var size = 96;
+    do { g.font = '400 ' + size + 'px Anton, Impact, "Arial Black", sans-serif'; size -= 4; }
+    while (g.measureText(name).width > W - 160 && size > 30);
+    g.fillStyle = PAPER;
+    g.fillText(name, W / 2, 670);
+
+    g.fillStyle = '#CFC3AE';
+    g.font = '600 30px Inter, "Segoe UI", Arial, sans-serif';
+    g.fillText('will not spit in public. Not on a road, not on a wall,', W / 2, 740);
+    g.fillText('not out of a window, not in a stairwell. Ever.', W / 2, 782);
+
+    g.strokeStyle = '#2A2621'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(140, 860); g.lineTo(W - 140, 860); g.stroke();
+
+    g.fillStyle = PAPER;
+    g.font = '400 58px Anton, Impact, "Arial Black", sans-serif';
+    g.fillText('TH**K — TERI MKC', W / 2, 940);
+
+    g.fillStyle = '#8A8078';
+    g.font = '600 26px Inter, "Segoe UI", Arial, sans-serif';
+    g.fillText('Thook Elimination Revolution of India · Mission: Keep it Clean', W / 2, 990);
+  }
+}
+</script>
+</body>
+</html>

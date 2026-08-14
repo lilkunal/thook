@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thook Gyaan — inspirational quotes, ruined on purpose · TH**K</title>
+<meta name="description" content="Forty motivational posters for the demotivated spitter. Shuffle them, download them, stick them where the stains are.">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/thook.css">
+<script defer src="js/app.js"></script>
+<script defer src="js/quotes.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-tk-nav></header>
+
+<main id="main">
+
+  <section class="section" style="padding-bottom:2rem">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:2.4rem">
+        <p class="eyebrow">Thook Gyaan · थूक ज्ञान</p>
+        <h1>Motivational posters,<br>for the demotivated spitter.</h1>
+        <p style="max-width:58ch;margin-inline:auto;font-size:1.1rem;color:#E8DCC8">
+          Every one of these is free to steal. Download it, print it, stick it on the wall
+          people keep aiming at, put it on your status. Guilt does not scale. Comedy does.
+        </p>
+      </div>
+
+      <!-- Hero quote, shuffleable -->
+      <div class="quote-card quote-card--hero" id="hero-quote" style="max-width:860px;margin-inline:auto">
+        <p class="quote-card__text">Loading gyaan…</p>
+        <p class="quote-card__by"></p>
+        <div class="quote-card__foot">
+          <button class="btn btn--sm btn--danger" type="button" id="shuffle">🎲 Aur gyaan do</button>
+          <button class="btn btn--sm" type="button" data-poster>⬇ Download poster</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-tk-marquee></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="chip-row" id="cats" style="justify-content:center;margin-bottom:2.4rem"></div>
+      <div class="masonry" id="quote-grid"></div>
+
+      <div class="callout callout--green" style="margin-top:3rem;max-width:760px;margin-inline:auto">
+        <h3 style="margin-bottom:.4rem">Wait — is this whole site just jokes?</h3>
+        <p style="margin:0">
+          No. The jokes are the delivery mechanism. India has a quarter of the world's
+          tuberculosis and it moves through exactly this. If you only read one serious
+          page here, read <a href="why.html">Why It Matters</a>. Then come back and
+          keep laughing, because lecturing people has been tried for seventy years and
+          the walls are still red.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="install-bar" data-tk-install></div>
+<footer data-tk-footer></footer>
+
+<script>
+/* Parses before the deferred scripts, so TK may not exist yet — handle both. */
+(window.TK && TK.onReady)
+  ? TK.onReady(initGyaan)
+  : document.addEventListener('tk:ready', initGyaan, { once: true });
+
+function initGyaan() {
+  var Q = window.TK_QUOTES, CATS = window.TK_QUOTE_CATS;
+  var grid = document.getElementById('quote-grid');
+  var hero = document.getElementById('hero-quote');
+  var cats = document.getElementById('cats');
+  var active = 'all';
+  var current = TK.pick(Q);
+
+  /* ---- Download a quote as a 1080x1350 poster ---- */
+  function download(quote, btn) {
+    var canvas = TK_makePoster(quote);
+    canvas.toBlob(function (blob) {
+      if (!blob) { TK.toast('Could not build the poster.', true); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'thook-gyaan-' +
+        quote.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      TK.toast('Poster downloaded. Go stick it somewhere useful.');
+    }, 'image/png');
+  }
+
+  /* ---- Hero ---- */
+  function paintHero() {
+    hero.querySelector('.quote-card__text').textContent = current.t;
+    hero.querySelector('.quote-card__by').textContent = '— ' + current.by;
+  }
+  document.getElementById('shuffle').addEventListener('click', function () {
+    var next = current;
+    while (next === current && Q.length > 1) next = TK.pick(Q);
+    current = next;
+    paintHero();
+  });
+  hero.querySelector('[data-poster]').addEventListener('click', function () { download(current); });
+  paintHero();
+
+  /* ---- Category chips ---- */
+  cats.innerHTML = CATS.map(function (c, i) {
+    return '<label class="chip"><input type="radio" name="cat" value="' + c.id + '"' +
+           (i === 0 ? ' checked' : '') + '><span>' + c.label + '</span></label>';
+  }).join('');
+  cats.addEventListener('change', function (e) {
+    active = e.target.value;
+    paintGrid();
+  });
+
+  /* ---- Grid ---- */
+  function paintGrid() {
+    var rows = active === 'all' ? Q : Q.filter(function (q) { return q.cat === active; });
+    grid.innerHTML = rows.map(function (q, i) {
+      return '<figure class="quote-card">' +
+        '<blockquote class="quote-card__text" style="margin:0">' + TK.esc(q.t) + '</blockquote>' +
+        '<figcaption class="quote-card__by">— ' + TK.esc(q.by) + '</figcaption>' +
+        '<div class="quote-card__foot">' +
+          '<span class="tag tag--paan">' + TK.esc(q.cat) + '</span>' +
+          '<button class="btn btn--sm" type="button" data-i="' + i + '">⬇ Poster</button>' +
+        '</div></figure>';
+    }).join('');
+
+    grid.querySelectorAll('button[data-i]').forEach(function (b) {
+      b.addEventListener('click', function () { download(rows[+b.dataset.i], b); });
+    });
+  }
+  paintGrid();
+}
+</script>
+</body>
+</html>

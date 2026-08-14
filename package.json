@@ -1,0 +1,13 @@
+{
+  "name": "thook-teri-mkc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TH**K — TERI MKC. Thook Elimination Revolution of India. A citizen awareness campaign and reporting app against public spitting in India.",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["india", "swachh-bharat", "public-health", "awareness", "pwa", "spitting"],
+  "license": "MIT"
+}

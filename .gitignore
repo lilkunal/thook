@@ -1,0 +1,17 @@
+# Runtime report store — contains user-submitted reports and photos.
+# Never commit this: it is other people's data, and on a public repo it
+# would be permanently visible in the git history even after deletion.
+data/
+*.corrupt-*
+
+node_modules/
+npm-debug.log*
+.env
+.env.*
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

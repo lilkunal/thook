@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a Thook · TH**K — TERI MKC</title>
+<meta name="description" content="Log a public spitting spot in your city. The stain, never the person. No login, no upload, no exact location stored.">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/thook.css">
+<script defer src="js/app.js"></script>
+<script defer src="js/report.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header data-tk-nav></header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:2rem">
+    <div class="wrap" style="max-width:760px">
+      <div class="center" style="margin-bottom:2rem">
+        <p class="eyebrow">File a report</p>
+        <h1>Kahan? Kitna? Kaisa?</h1>
+        <p style="font-size:1.08rem;color:#E8DCC8;max-width:52ch;margin-inline:auto">
+          Thirty seconds. No account, no email, no OTP from a number that will
+          later sell you a personal loan.
+        </p>
+      </div>
+
+      <!-- The safety rule sits ABOVE the form, not buried under it -->
+      <div class="callout callout--paan" style="margin-bottom:2rem">
+        <h3 style="margin-bottom:.4rem">Before you photograph anything</h3>
+        <ul style="margin:0;padding-left:1.2rem">
+          <li><strong>The stain, never the person.</strong> No faces, no number plates, no names.</li>
+          <li><strong>Never confront anybody.</strong> It escalates, and it is not worth your evening.</li>
+          <li>Photos are re-encoded on your device, which strips all hidden camera data including GPS.</li>
+          <li>If you use "find my city", your coordinates are used once and thrown away. Only the city name is kept.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="form-card" style="background:var(--ink-2);color:var(--paper);border-color:var(--saffron)">
+        <form id="report-form" novalidate>
+
+          <div class="field">
+            <label for="city">City</label>
+            <p class="field__hint">Where did you spot it?</p>
+            <select id="city" name="city" required>
+              <option value="">— Choose a city —</option>
+            </select>
+            <div class="btn-row" style="margin-top:.8rem">
+              <button class="btn btn--sm btn--ghost" type="button" id="use-location">📍 Find my city</button>
+            </div>
+            <p class="field__hint" id="loc-note" style="margin-top:.6rem"></p>
+          </div>
+
+          <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+            <legend class="fieldset__legend">What kind of spot?</legend>
+            <p class="field__hint">
+              These describe <em>places</em>, not people. On purpose — this habit crosses
+              every income, job, region and religion in the country.
+            </p>
+            <div class="chip-row" id="situation-chips"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="severity">Damage rating</label>
+            <input type="range" id="severity" name="severity" min="1" max="5" value="2" step="1">
+            <div class="severity-out" id="severity-out" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="photo">Photo of the stain <span style="opacity:.6">(optional)</span></label>
+            <p class="field__hint">Camera opens directly on phones. Again: the stain, not a human being.</p>
+            <input type="file" id="photo" name="photo" accept="image/*" capture="environment">
+            <img class="preview" id="preview" alt="Preview of the photo you selected" hidden>
+          </div>
+
+          <div class="field">
+            <label for="note">Add a line <span style="opacity:.6">(optional)</span></label>
+            <p class="field__hint">Be funny, be furious, be brief. 280 characters. No names.</p>
+            <textarea id="note" name="note" maxlength="280"
+              placeholder="e.g. Directly below a Swachh Bharat poster. The irony was audible."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="chip" style="display:block">
+              <input type="checkbox" id="consent" required>
+              <span style="border-radius:var(--r);display:flex;gap:.7rem;align-items:start;text-align:left">
+                <span style="font-size:1.2rem">✓</span>
+                <span>I confirm this report is about a <strong>place</strong>, and does not
+                identify any individual person, face, or vehicle.</span>
+              </span>
+            </label>
+          </div>
+
+          <button class="btn btn--primary btn--lg" type="submit" id="submit-btn"
+                  style="width:100%">File the report</button>
+
+          <p class="field__hint" style="text-align:center;margin-top:1rem;margin-bottom:0">
+            Stored in your own browser unless a campaign server is connected.
+            Nothing is sent to any third party, ever.
+          </p>
+        </form>
+      </div>
+
+      <div id="success" hidden></div>
+    </div>
+  </section>
+
+  <div data-tk-marquee></div>
+
+  <section class="section on-paper">
+    <div class="wrap" style="max-width:760px">
+      <h2>What actually happens to your report</h2>
+      <div class="grid grid--2" style="margin-top:1.5rem">
+        <div class="card" style="background:var(--paper-2)">
+          <h3>It gets counted</h3>
+          <p>Your report becomes one dot on the <a href="wall.html">Wall of Stains</a> and one point on your city's tally. Volume is the argument.</p>
+        </div>
+        <div class="card" style="background:var(--paper-2)">
+          <h3>It stays anonymous</h3>
+          <p>There is no field for your name because we never wanted it. There is no field for <em>their</em> name because that is not what this is.</p>
+        </div>
+        <div class="card" style="background:var(--paper-2)">
+          <h3>It stays on your device</h3>
+          <p>Running this on a plain static host means your reports live in your browser's storage and go nowhere else. You can wipe them on the Wall page anytime.</p>
+        </div>
+        <div class="card" style="background:var(--paper-2)">
+          <h3>It becomes ammunition</h3>
+          <p>Forty reports from one metro station is a letter to a municipal commissioner that is very hard to file away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="install-bar" data-tk-install></div>
+<footer data-tk-footer></footer>
+</body>
+</html>
