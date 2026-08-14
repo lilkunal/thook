@@ -1,10 +1,14 @@
 /* THOOK service worker — makes the campaign work with no signal,
    which matters when you are standing on a platform in a basement. */
-const CACHE = 'thook-v1';
+// Bump this on every shell change. The fetch handler is cache-first, so a
+// stale version number means returning visitors keep serving the old HTML —
+// which would silently undo the social tags and icon updates for them.
+const CACHE = 'thook-v2';
 const SHELL = [
   'index.html', 'report.html', 'wall.html', 'gyaan.html', 'why.html', 'pledge.html',
   'css/thook.css', 'js/app.js', 'js/quotes.js', 'js/report.js', 'js/wall.js',
   'assets/logo-mark.svg', 'assets/icon-512.svg', 'assets/logo-lockup.svg',
+  'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png',
   'manifest.webmanifest'
 ];
 
